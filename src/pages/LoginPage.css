@@ -1,0 +1,257 @@
+/* ── Full page with background image ───────────────────── */
+.login-fullpage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px;
+}
+
+/* Admin background */
+.admin-bg {
+  background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=85') center/cover no-repeat fixed;
+}
+
+/* Student background */
+.student-bg {
+  background: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1400&q=85') center/cover no-repeat fixed;
+}
+
+/* Dark overlay on image */
+.login-fullpage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 25, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+/* ── Top-left logo ──────────────────────────────────────── */
+.login-top-logo {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.login-top-logo span { font-size: 1.5rem; }
+
+/* ── Center form card ───────────────────────────────────── */
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 24px;
+  padding: 40px 36px 36px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  animation: fadeUp 0.5s ease;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 24px;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.back-link:hover { color: #475569; }
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.admin-badge {
+  background: #eef2ff;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+}
+
+.student-badge {
+  background: #fdf4ff;
+  color: #7c3aed;
+  border: 1px solid #e9d5ff;
+}
+
+.glass-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.glass-sub {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+/* ── Form ───────────────────────────────────────────────── */
+.glass-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.glass-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.glass-group label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.glass-group input {
+  width: 100%;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.glass-group input::placeholder { color: #cbd5e1; }
+
+.glass-group input:focus {
+  border-color: #7c3aed;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.1);
+}
+
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  color: #94a3b8;
+}
+
+.forgot-link {
+  font-size: 0.78rem;
+  color: #7c3aed;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.forgot-link:hover { text-decoration: underline; }
+
+/* ── Submit button ──────────────────────────────────────── */
+.glass-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+}
+
+.admin-btn {
+  background: linear-gradient(135deg, #1e1b4b, #4f46e5);
+  color: white;
+  box-shadow: 0 4px 16px rgba(79,70,229,0.4);
+}
+
+.admin-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(79,70,229,0.5);
+}
+
+.student-btn {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: white;
+  box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+}
+
+.student-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124,58,237,0.5);
+}
+
+.glass-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.g-spinner {
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Switch links ───────────────────────────────────────── */
+.glass-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.glass-switch a {
+  color: #7c3aed;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.glass-switch a:hover { text-decoration: underline; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .login-card { padding: 28px 22px; }
+}

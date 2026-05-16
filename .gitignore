@@ -1,0 +1,26 @@
+# Node modules
+node_modules/
+
+# Build output
+build/
+dist/
+
+# Environment files (contains secrets)
+.env
+
+# Spring Boot build
+springboot-backend/target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.class
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
